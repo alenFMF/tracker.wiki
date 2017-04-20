@@ -54,5 +54,6 @@ Pripraviti podatkovni model za izvedbo potnega naloga
  
 ### Service za konfiguracijo tracking naprav
 
+### Vgraditev v GoOpti mobile app (interno)
 
  
