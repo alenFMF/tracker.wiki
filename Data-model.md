@@ -27,6 +27,7 @@ Device from which GPS samples are sent.
 * version
 * platform
 
+
 ### GPSRecord
 * speed
 * longitude
