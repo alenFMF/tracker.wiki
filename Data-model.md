@@ -29,6 +29,8 @@ Device from which GPS samples are sent.
 
 
 ### GPSRecord
+A GPS record.
+* timestamp
 * speed
 * longitude
 * latitude
