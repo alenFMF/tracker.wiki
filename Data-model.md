@@ -34,6 +34,10 @@ Device from which GPS samples are sent.
 * latitude
 * heading 
 * accuracy
-* ->  
+* -> user
+* -> altitude
+* -> battery
+* -> device
+
 
 ### 
