@@ -1,4 +1,5 @@
 ## Tracker wiki
 
-* Data model
-* API documentation
+* [[Data model]]
+* [[API documentation]]
+
