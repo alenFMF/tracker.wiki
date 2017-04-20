@@ -32,18 +32,27 @@ Pripraviti podatkovni model za izvedbo potnega naloga
 ### Web aplikacija
 * Login okno
 * Mapa s prikazom trenutne pozicije vozila z oznako (oblačkom)
+    * Razni zoomi glede na filtre, vozila (jih sproti definiramo)
+    * Na mapi kaže postanke, če greš čez z miško čas postanka
+    * Lahko smo v active mode (čas "do" je "zdaj") ali history mode, glede na nastavitev časovnega intervala.
+   
 * Panel s pregledom vozil glede na razne filtre:
     * vsa vozila, izbrana, aktivna vozila (definirati, kaj pomeni aktivnost)
     * ali prikazujemo sled v časovnem intervalu ali samo zadnjo točko
     * ali prikazujemo GPS sled ali projecirano sled
     * fultext search po vozilih, voznikih
     * časovni interval za prikaz sledi
+* Graf hitrostnega profila vožnje
 
 ### Procesiranje potnega naloga
 * Json format za potni nalog
     * lokacij s trajanjem postankov
+    * predvideni kilometri
 * Detektiranje deviacij
     * zamude prihodov/odhodov na lokacije
+* Deviacije kilometrov 
  
+### Service za konfiguracijo tracking naprav
+
 
  
