@@ -1,25 +1,29 @@
-### User
-Na portal se registrira user kot oseba. Ima:
+Na tej strani je opisana delovna verzija osnovne ideje sistema. Sistem je nekakšen "facebook" userjev, ki delijo vpogled v svoje sledi. Sharing poteka preko organizacijskih skupin, ki vsebujejo admine (gledalce sledi) in sledence (providerje sledi). Vključevanje v skupine je lahko časovno omejeno. Skupine vsebujejo tudi vozila in potne naloge. 
+
+### Entiteta uporabnik
+
+Na portal se registrira uporabnik kot oseba. Ima:
 - userId: email
 - password
 - postingId (razloženo spodaj)
 
-User lahko posta iz večih devicov. Vsak device mora imeti ID. Device ni treba registrirati, ampak se device ID pošlje med postanjem trackov.
+Uporabnik lahko posta iz večih naprav (device). Vsaka naprava mora imeti deviceId. Naprave ni treba registrirati, ampak se deviceId pošlje med pošiljanjem sledi.
 
-Osnovna ideja: User je prijavljen in se tracka. Sistem omogoča deljenje (vpogled drugim userjem) časovnih izsekov sledi ter povezanih metainformacij na sledi.
+Osnovna ideja: uporabnik je prijavljen in je sleden. Sistem omogoča deljenje (vpogled drugim userjem) časovnih izsekov sledi ter povezanih metainformacij na sledeh.
 
-Pomen postingId: če bo user postal na ruto /track/postGPS/postingId bo to indikator, da se ta post šteje pod userja. 
+Pomen postingId: če bo uporabnik postal na ruto /track/postGPS/postingId bo to indikator, da se ta post šteje pod userja. 
 
 ### Organizacijske grupe
 
-Userji so organizirani v (organizacijske grupe). Organizacijska grupa je nabor:
+Entitete sistma so organizirane v organizacijske grupe. Organizacijska grupa je nabor:
 - vključenih userjev, ki so sledeni. 
 - vključenih administratorjev, ki lahko gledajo sledi. 
 - vključenih vozil 
 - vključenih potnih nalogov
 
-Vsak uporabnik ima svojo *matično organizacijsko grupo*, v kateri je vedno admin. V to grupo se lahko včlanijo drugi sledeni uporabniki. S tem ti omogočijo vpogled njihovih sledi matičnemu uporabniku.
-Vsak uprabnik lahko generira poljubno število novih organizacijskih grup in vanje začne vključevati userje, vozila in potne naloge.
+Vsak uporabnik ima svojo matično organizacijsko grupo*, v kateri je vedno admin. V to grupo se lahko včlanijo drugi uporabniki, kot vpogledovalci (admin) ali sledenci (user). 
+
+Vsak uprabnik lahko generira poljubno število novih organizacijskih grup in vanje začne vključevati druge uproabnike, vozila in potne naloge.
 
 ### Vozila
 
@@ -28,12 +32,12 @@ Updatajo jih lahko samo admini matične grupe.
 
 ### Vključevanje uporabnikov v grupe
 
-Vključevanje uporabnika v grupo. Uporabnik se v grupo vključi s tem, da definira:
+Uporabnik se v grupo vključi s tem, da definira:
 - vlogo pri vključitvi: user, admin
-- časovni interval vključitve
+- časovni interval vključitve: od-do ali od-do + periodika (vsak dan, vsak teden, vsak mesec)
 - sledilne pravice: user (vse uporabnikove sledi), travelOrder (deli sledi na potnih nalogih)
 
-Uporabnik ima lahko več vključitev v neko skupino. V matično uporabnikovo skupino se matičnemu uporabniku ni treba vključevati. Časovni interval vključitve se lahko koregira naknadno. Vključitev v skupino deluje tako po principu prošnje za vključitev s strani uporabnika ali povabila s strani grupe. Druga stran mora vabilo bodisi sprejeti ali zavrniti. Po določenem času vabilo lahko poteče oz. je preklicano.
+Uporabnik ima lahko več vključitev v neko skupino npr. za različna obdobja, različne vloge, ... V matično uporabnikovo skupino se matičnemu uporabniku ni treba vključevati. Časovni interval vključitve se lahko koregira naknadno. Vključitev v skupino deluje tako po principu prošnje za vključitev s strani uporabnika ali povabila s strani grupe. Druga stran mora vabilo bodisi sprejeti ali zavrniti. Po določenem času vabilo lahko poteče oz. je preklicano.
 
 ### Vključevanje vozil v grupe
 
@@ -41,13 +45,12 @@ Podoben princip vključevanja v skupino velja za vozila. Prošnjo za vključitev
 
 ### Potni nalogi
 
-Potni nalogi so povezave voznikov in vozila v nekem omejenem časovnem obdobju, ki so inicirani s strani ene ali večih grup. Potni nalog ima eno matično grupo, katere admin jo lahko incira. Potni nalogi so načeloma definirani s temi parametri:
+Potni nalogi so povezave voznikov in vozila v nekem omejenem časovnem obdobju, ki so inicirani s strani ene grupe - matične grupe. V imenu grupe potni nalog inicira admin. Ta lahko tudi omogoča sharing tega potnega naloga drugim grupam (t.j. vpogled njihovim adminom). Potni nalogi so načeloma definirani s temi parametri:
 - časovni interval od začetka do konca
-- množica sledenih uporabnikov (voznikov)
+- množica sledenih uporabnikov (voznikov, vsaj eden)
 - vozilo
-- cilji: množica lokacij in zahtevanih intervalov za prihod in odhod iz posamezne lokacije.
+- cilji: množica lokacij in zahtevanih intervalov za prihod in odhod iz posamezne lokacije (opcijsko).
 - množica dogodkov: dogodek ima nek identifikator, ki določa pomen, ter čas generiranja in čas aktualizacije. 
-
 
 ## Primeri, za boljše razumevanje
 
@@ -57,6 +60,8 @@ Potni nalogi so povezave voznikov in vozila v nekem omejenem časovnem obdobju, 
 - časom generiranja (lahko je generiran po koncu vožnje)
 - časom aktualizacije, ki mora biti znotraj trajanja potnega naloga.
 
-Uporabnikova matična grupa je matična za ta potni nalog. In uporabnik lahko doda kako drugo grupo na ta potni nalog, ki potem dobi pravico, da gleda ta potni nalog, ki pomeni, da lahko v času potnega naloga vidi uporabnikovo sled ter podatke o vozilu. S tem posredno dovoli vpogled v svojo sled za čas potnega naloga.
+Potni nalog lahko poshera eni ali večim skupinam.
 
-2) Uporabnik je vključen v neko grupo G s pravico, da se ga sledi samo preko potnih nalogov. Grupa G ni matična grupa uporabnika. Admin grupe G sestavi nek potni nalog in ga pošlje voznikom. Če uporabnik potrdi potni nalog, s tem da pravico do sledenja tekom celega potnega naloga. Če gre za več uporabnikov, se z ustreznimi dogodki definira, kdaj se katerega sledi.
+Uporabnikova matična grupa je matična za ta potni nalog in vozilo mora biti bodisi definirano v tej skupini ali mora biti vključeno v to skupino. Uporabnik lahko doda kako drugo grupo na ta potni nalog, ki potem dobi pravico, da gleda ta potni nalog (t.j. sharing). To pomeni, da lahko v času potnega naloga vidijo admini te grupe uporabnikovo sled ter podatke o vozilu v nalogu. S tem posredno dovoli vpogled v svojo sled za čas potnega naloga.
+
+2) Uporabnik je vključen v neko grupo G s pravico, da se ga sledi samo preko potnih nalogov (način vključitve). Grupa G ni matična grupa uporabnika. Admin grupe G sestavi nek potni nalog in ga pošlje uporabniku in sovoznikom. Če uporabnik potrdi potni nalog, s tem da pravico do sledenja sebe tekom celega potnega naloga. Če gre za več uporabnikov (sovoznikov), se z ustreznimi dogodki definira, kdaj se katerega sledi.
