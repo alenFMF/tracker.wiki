@@ -1,11 +1,11 @@
 # OpenTracker - user experience
-### UI
+### UI  
 UI ločen na:  
-    - supervisor,  
-    - "user",  
+- supervisor,  
+- "user",  
 in dve opciji:  
-    - live,  
-    - history.
+- live,  
+- history.
 
 Konbinacije ustvarijo 4 različne UXe.
 
