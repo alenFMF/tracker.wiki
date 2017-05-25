@@ -86,7 +86,7 @@ npr.: supervisor želi videti vse tracke v zadnjem tednu, večina userjev je sha
 - 
 
 
-Tukaj želimo ustvarit okolje namenjeno aktualnemu spremljanju večih grup v katere se shara trenutna sled. 
+Tukaj želimo ustvarit okolje namenjeno aktualnemu spremljanju večih grup s katerimi se deli trenutna sled. 
 
 #### Želimo:  
 - Preprost UI,   
