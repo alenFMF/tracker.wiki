@@ -24,7 +24,15 @@ Vizitke vsebujejo uporabnikovo ime, sliko?, stanje povabila in možne akcije:
 - Uporabnik se še ni odzval na povabilo. Možne akcije: prekini vabilo.  
 - Uporabnik se je odzval na povabilo (Sprejel/zavrnil, primerno označeno). Možne akcije: Odstrani iz tega seznama.
 
-### Zavihek 3: "Requests to join"
+### Zavihek 3: "Pending requests"
 Zadnji zavihek je namenjen upravljanju prošenj za vključitev v grupo iz strani uporabnikov.  
 Tukaj vidimo vse obstoječe prošnje za vključitev. Spet imamo seznam vizitk posameznih uporabnikov.  
 Te vsebujejo uporabnikovo ime, sliko? in gumb za sprejem/odobritev in zavrnitev prošnje.
+
+# UX za nadzor grup iz strani uporabnika
+Zelo podobna funkcionalnost kot zgoraj, le da smo v tem primeru uporabnik in želimo nadzor nad svojimi grupami (tiste, znotraj katerih delimo svojo GPS sled).  
+Principi so zelo podobni kot zgoraj, le da je vloga uporabnikov zamenjana z grupami.  
+Torej imamo tri zavihke:
+- Zavihek 1: "Add a group", zavihek za iskanje grup in pošiljanje prošnje za sodelovanje v grupi.  
+- Zavihek 2: "Pending requests", zavihek za pregled nad poslanimi prošnjami in pri vsaki prošnji možnost prekinitve.  
+- Zavihek 3: "Extended invitations", zavihek za pregled nad obstoječimi vabili v grupe in pri vsakem vabilu možnost sprejetja/zavrnitve.
