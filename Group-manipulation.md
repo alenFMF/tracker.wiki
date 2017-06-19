@@ -14,7 +14,7 @@ V prvem zavihku imamo implementirano dodajanje novih uporabnikov. Po principu po
 Vizitke vsebujejo uporabnikovo ime, sliko?, stanje v povezavi z grupo in na podlagi stanja, možne akcije, to so:
 - Že v grupi. Možne akcije: odstrani iz grupe.  
 - Že povabljen, a še ni sprejel povabila. Možne akcije: prekliči povabilo.
-__Alen, _tukaj je treba razmisliti, ali želimo posebaj prikazati uporabnike, ki so že bili povabljeni a so povabilo zavrnili!___
+__ALEN, _tukaj je treba razmisliti, ali želimo posebaj prikazati uporabnike, ki so že bili povabljeni a so povabilo zavrnili!___
 - Že zaprosil za udeležitev v grupi. Možne akcije: Sprejmi/zavrni prošnjo.
 - Še ni povabljen in še ni zaprosil za udeležitev v grupi. Možne akcije: Povabi v grupo.
 
@@ -23,12 +23,13 @@ Drugi zavihek je namenjen upravljanju vseh povabljenih uporabnikov.
 Tukaj vidimo zgodovino vseh povabljenih uporabnikov. Spet imamo seznam vizitk posameznih uporabnikov.  
 Vizitke vsebujejo uporabnikovo ime, sliko?, stanje povabila in možne akcije:
 - Uporabnik se še ni odzval na povabilo. Možne akcije: prekini vabilo.  
-- Uporabnik se je odzval na povabilo (Sprejel/zavrnil, primerno označeno). Možne akcije: Odstrani iz tega seznama. __Alen,_ tukaj je za premislit, če je sploh vredno izpisat uporabnike, ki so bili povabljeni in že sprejeli povabilo?___
+- Uporabnik se je odzval na povabilo (Sprejel/zavrnil, primerno označeno). Možne akcije: Odstrani iz tega seznama. __ALEN, _tukaj je za premislit, če je sploh vredno izpisat uporabnike, ki so bili povabljeni in že sprejeli povabilo?___
+
 ### Zavihek 3: "Pending requests"
 Zadnji zavihek je namenjen upravljanju prošenj za vključitev v grupo iz strani uporabnikov.  
 Tukaj vidimo vse obstoječe prošnje za vključitev. Spet imamo seznam vizitk posameznih uporabnikov.  
-Te vsebujejo uporabnikovo ime, sliko? in gumb za sprejem/odobritev in zavrnitev prošnje.
-__Alen,_ podobno tukaj, kaj storiti s tistimi, ki so poslali prošnjo in so bili zavrnjeni? (Tukaj pride v poštev tista "Blacklista", ki jo je omenjala Julija).___
+Te vsebujejo uporabnikovo ime, sliko? in gumb za sprejem/odobritev in zavrnitev prošnje. 
+__ALEN, _podobno tukaj, kaj storiti s tistimi, ki so poslali prošnjo in so bili zavrnjeni? (Tukaj pride v poštev tista "Blacklista", ki jo je omenjala Julija).___
 
 # UX za nadzor grup iz strani uporabnika
 Zelo podobna funkcionalnost kot zgoraj, le da smo v tem primeru uporabnik ("sledeni") in želimo nadzor nad svojimi grupami (tiste, znotraj katerih delimo svojo GPS sled).  
