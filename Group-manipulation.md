@@ -3,7 +3,7 @@ Kot smo na sestanku dorekli, želimo intuitiven UI-"user interface" za opravljan
 Kot Supervisor(admin grupe) želimo imeti 3 različne akcije:  
 - dodajanje uporabnika v grupo,  
 - pregled nad obstoječimi prošnjami (iz strani uporabnika) za vključitev v grupo,  
-- pregled nad obstoječimi povabili (iz strani administratorjev) uporabnikov v grupo.  
+- pregled nad obstoječimi povabili uporabnikov v grupo (iz strani administratorjev).  
 
 ## Implementacija:
 V supervisor pogledu imamo v levem oknu seznam vseh grup, v katere imamo vpogled.  
