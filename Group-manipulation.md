@@ -5,6 +5,8 @@ Kot Supervisor(admin grupe) želimo imeti 3 različne akcije:
 - pregled nad obstoječimi prošnjami (iz strani uporabnika) za vključitev v grupo,  
 - pregled nad obstoječimi povabili uporabnikov v grupo (iz strani administratorjev).  
 
+![UI - tabla](http://shrani.si/f/8/3n/44xO0N20/20170629150724.jpg)
+
 ## Implementacija:
 V supervisor pogledu imamo v levem oknu seznam vseh grup, v katere imamo vpogled.  
 Ko eno izmed njih izberemo, se odpre seznam vseh uporabnikov vključenih v tej grupi in se grupa upošteva kot izbrana. Status "izbrana" pomeni, da na zemljevidu pokažemo le GPS sledi (označenih/določenih) uporabnikov iz the grupe. Naenkrat je lahko izbrana le ena grupa.  
